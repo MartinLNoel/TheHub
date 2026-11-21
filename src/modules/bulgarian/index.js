@@ -6,6 +6,7 @@
 import { createStudyModule } from '../../core/study/index.js';
 import { dueSides, localDate } from '../../core/study/scheduler.js';
 import { speakButton } from '../../core/speech.js';
+import { h } from '../../core/dom.js';
 import { SCHEMA_VERSION, acceptOffer, migrations, extendDefault, lettersLearned, markActivity, streak, validateExtra } from './data.js';
 import { BASE, MANIFEST, getTrainer, trainer } from './content.js';
 import { withLessonsTab } from './screens.js';
@@ -35,6 +36,13 @@ export function wordOfTheDay(words, now = new Date()) {
   const [y, m, d] = localDate(now).split('-').map(Number);
   const day = Math.round(Date.UTC(y, m - 1, d) / 86_400_000);
   return words[day % words.length];
+}
+
+/** A card's Bulgarian side extras: "Say: zdra-VEY" when the card has a pronunciation, and the 🔊 button. */
+export function cardSay(card, text) {
+  const btn = speakButton(text, VOICE);
+  if (!card?.say) return btn;
+  return h('div', { class: 'row bg-say' }, h('span', { class: 'muted', 'data-testid': 'card-say' }, 'Say: ', h('strong', {}, card.say)), btn);
 }
 
 const pickWord = (t, now) => {
@@ -83,7 +91,9 @@ const study = createStudyModule({
   validateExtra,
   extraCards: (d) => d.homeDeck || [],
   // The 🔊 button under every Bulgarian side of a card, shown only when the phone has a bg-BG voice.
-  cardExtras: ({ text, lang }) => (lang && lang.startsWith('bg') ? speakButton(text, VOICE) : null),
+  // Under every Bulgarian side of a card: how to say it (the starter course's `say`, stress in capitals, 0.9.15)
+  // and the 🔊 button, shown only when the phone has a bg-BG voice.
+  cardExtras: ({ card, text, lang }) => (lang && lang.startsWith('bg') ? cardSay(card, text) : null),
   onCardGraded: (d, { today }) => markActivity(d, today),
   feedbackTitle: (f) => feedbackTitle(f, trainer()),
   handledFeedback: () => trainer().handled,

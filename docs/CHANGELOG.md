@@ -2,6 +2,24 @@
 
 Dated entries, newest first.
 
+## 2026-11-21 — Bulgarian starter course, unit 1 (version 0.9.15)
+
+Branch `bulgarian/starter-course`, item A2 of Martin's ideas of 2026-11-21. Martin cannot give Claude the book's
+content for now: build from general knowledge meanwhile; he is a complete beginner, so the letters come first.
+
+- **Unit 1, "First words"**: four lessons (1.1 reading Bulgarian and why the letters come first, the look-alike
+  traps, stress and Ъ; 1.2 hello and goodbye, ти and вие; 1.3 please, thank you, sorry, yes and no; 1.4 a first
+  conversation: how are you, names, where from, nice to meet you), 24 two-way cards and a 14-question quiz. The
+  engine's sessions, Lessons tab and session card appear by themselves now that the course has lessons.
+- **Step 1: the letters**: the Bulgarian home shows a card pointing to the Alphabet tab until all 30 letters are
+  learned (the lessons can run alongside).
+- **How to say it on every card**: the starter cards carry a `say` (stress in capitals), shown under the Bulgarian
+  side next to 🔊.
+- Written from Claude's knowledge of standard Bulgarian, in our own words; stress and usage **unverified** by a
+  native speaker. Rules for the next units: `docs/bulgarian-content-guide.md` ("The starter course").
+- Tests: `tests/unit/bulgarian-starter.test.js` (content, Cyrillic, pronunciations, objectives covered), the
+  manifest and card tests in `bulgarian.test.js`, and the e2e in `tests/e2e/bulgarian.spec.js`.
+
 ## 2026-11-21 — The word of the day, to learn from (version 0.9.14)
 
 Branch `bulgarian/word-of-the-day`, item A1 of Martin's ideas of 2026-11-21 (`docs/BACKLOG.md`). Martin: the word

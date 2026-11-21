@@ -109,17 +109,17 @@ describe('content/bulgarian: reading words', () => {
   });
 });
 
-describe('content/bulgarian: the manifest is ready for book chapters', () => {
-  it('lists empty chapters, lessons, questions and cards, and names the trainer files', () => {
-    expect(MANIFEST.chapters).toEqual([]);
-    for (const k of ['lessons', 'questions', 'cards']) expect(MANIFEST[k]).toEqual([]);
+describe('content/bulgarian: the manifest (the starter course until the book, 0.9.15)', () => {
+  it('lists each unit and its files, in order, and names the trainer files', () => {
+    expect(MANIFEST.chapters.map((c) => c.chapter)).toEqual(MANIFEST.chapters.map((_, i) => i + 1));
+    for (const k of ['lessons', 'questions', 'cards']) expect(MANIFEST[k]).toEqual(MANIFEST.chapters.map((c) => c.files[k]));
     expect(MANIFEST.alphabet).toBe('alphabet.json');
     expect(MANIFEST.reading).toBe('reading.json');
   });
 
   it('every content file is precached', () => {
     const sw = readFileSync(join(ROOT, 'sw.js'), 'utf8');
-    for (const f of ['index.json', 'alphabet.json', 'reading.json', 'handled-feedback.json']) expect(sw).toContain(`'content/bulgarian/${f}'`);
+    for (const f of ['index.json', 'alphabet.json', 'reading.json', 'handled-feedback.json', ...MANIFEST.lessons, ...MANIFEST.questions, ...MANIFEST.cards]) expect(sw).toContain(`'content/bulgarian/${f}'`);
   });
 });
 
@@ -373,7 +373,8 @@ describe('Cyrillic round-trips unchanged through export, import and backup', () 
     const root = document.createElement('div');
     document.body.append(root);
     await bulgarian.routes['']({ root, data, readOnly: false, save: async () => {}, navigate: () => {}, settings: {}, params: '' });
-    expect(root.querySelector('[data-testid="bg-book-panel"]').textContent).toMatch(/Lessons start when your course book is added/);
+    expect(root.querySelector('[data-testid="bg-book-panel"]')).toBeNull(); // the starter course has lessons (0.9.15)
+    expect(root.querySelector('[data-testid="bg-alphabet-first"]').textContent).toMatch(/^.*0 of 30 letters learned/);
     const words = [...root.querySelectorAll('[data-testid="bg-home-word"] strong')].map((e) => e.textContent);
     expect(words).toEqual(data.homeDeck.map((c) => c.front));
     expect(root.querySelector('[data-testid="bg-home-word"] strong').getAttribute('lang')).toBe('bg');
@@ -519,8 +520,10 @@ describe('the 🔊 button (speechSynthesis, bg-BG only)', () => {
 
     it('hidden without a bg-BG voice', async () => {
       const root = await showCard(fakeSynth([EN]));
-      expect(root.querySelector('[data-testid="card-front"]').textContent).toBe('мляко');
+      // The starter course's first card comes before the home deck's (0.9.15); it shows how to say it.
+      expect(root.querySelector('[data-testid="card-front"]').textContent).toBe('здравей');
       expect(root.querySelector('[data-testid="card-front"]').getAttribute('lang')).toBe('bg');
+      expect(root.querySelector('[data-testid="flashcard"] [data-testid="card-say"]').textContent).toBe('Say: zdra-VEY');
       const speak = root.querySelector('[data-testid="flashcard"] [data-testid="speak"]');
       expect(speak).not.toBeNull();
       await new Promise((r) => setTimeout(r, 2100));
@@ -547,7 +550,7 @@ describe('the 🔊 button (speechSynthesis, bg-BG only)', () => {
       root.querySelector('[data-testid="grade-good"]').click();
       await flush();
       expect(saves).toHaveLength(1);
-      expect(Object.keys(saves[0].cardState)).toEqual(['home-1']);
+      expect(Object.keys(saves[0].cardState)).toEqual(['s1-zdravey']);
       expect(saves[0].activity).toHaveLength(1);
     });
   });

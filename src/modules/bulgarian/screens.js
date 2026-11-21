@@ -102,6 +102,16 @@ export async function renderHome(ctx, study) {
         { class: 'stack study', 'data-testid': 'bg-home', 'data-module': ID },
         tabs(ENV, ''),
         problemsNote([...problems, ...tr.problems]),
+        // Martin, 2026-11-21: "I also need to learn the alphabet first" (0.9.15): step 1 until all letters are learned.
+        course.lessons.length && letters.length && lettersLearned(p, letters) < letters.length
+          ? h(
+              'section',
+              { class: 'card', 'data-testid': 'bg-alphabet-first' },
+              h('h2', {}, '🔤 Step 1: the letters'),
+              h('p', {}, `${lettersLearned(p, letters)} of ${letters.length} letters learned. Learn them first: then you can read any word aloud. The lessons can start alongside, every word comes with its Latin spelling.`),
+              h('a', { class: 'btn btn--primary', href: `#/${ID}/alphabet`, 'data-testid': 'bg-alphabet-first-go' }, 'Practise the letters'),
+            )
+          : null,
         course.lessons.length
           ? sessionCardView(ctx, { id: ID, name: NAME, config: {} }, course, st)
           : h(

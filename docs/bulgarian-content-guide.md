@@ -36,6 +36,28 @@ The Latin forms use the app's letter-by-letter spelling (the alphabet's `latin` 
 system, except Ъ = "ă" (official "a") so it is not confused with А. The reading words are **not** flashcards: the
 spec wants vocabulary from the book (Q-23 asks Martin whether he wants them as cards anyway).
 
+## The starter course (2026-11-21, before the book)
+
+Martin, 2026-11-21: he cannot get the book's content to Claude for now, so build from general knowledge meanwhile;
+he is a complete beginner, so **the letters come first**. The starter course is the course until the book arrives:
+
+- **Files** `lessons-s<N>.json`, `questions-s<N>.json`, `cards-s<N>.json`, one set per unit, listed in
+  `index.json` (`chapters` holds each unit: `{ chapter: N, title, files: { lessons, questions, cards } }`; the
+  engine calls a unit a chapter). Ids: lessons `s<N>.<k>`, objectives `BGS-<N>.<k>`, cards `s<N>-<word>`,
+  questions `qs<N>.<k>-<letter>`; card topics `unit <N>: <topic>`. Add each file to `PRECACHE` in `sw.js`.
+- **Every card** is two-way Bulgarian → English with a **`say`**: the Latin form in syllables, the stressed syllable
+  in capitals (`zdra-VEY`, `KAK se KAZ-vash?`); a little unstressed word (се, си, ми) stays lower case. It shows
+  under the card's Bulgarian side. Tests check it spells the Latin form (`tests/unit/bulgarian-starter.test.js`).
+- **Lessons**: short, English explanations, every Bulgarian word with its Latin and stress the first time, tables
+  Bulgarian | Latin | Say | meaning. Our own words and examples; never copied course text. Generic names (Иван,
+  Ана) and places, **never Martin's** (the repo is public).
+- **Unit 1 is written** (reading and the letters, hello and goodbye, courtesy, a first conversation). **Stop there
+  until Martin has studied it and said the style is right** (as for the book's chapter 1). Proposed next units:
+  2 numbers and prices; 3 food and drink (with the Fridge's words); 4 family and people (the gender of nouns);
+  5 the definite article ending; 6 present tense of everyday verbs; 7 getting around.
+- **When the book arrives**: agree with Martin whether the starter units stay (as revision) or give way to the
+  book's chapters; keep the card ids (they hold his review history) either way.
+
 ## The book run: what it still has to do
 
 1. **Course map first.** Read the book's table of contents and agree the chapter list with Martin (what each

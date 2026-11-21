@@ -1,0 +1,128 @@
+[
+  {
+    "id": "qs1.1-a", "objective": "BGS-1.1", "kLevel": "K1", "chapter": 1, "difficulty": 1,
+    "stem": "Which Bulgarian letter is said like an English \"n\"?",
+    "options": ["П", "Н", "И", "Р"],
+    "answer": "B",
+    "why": "Н н looks like a Latin H but is the Bulgarian \"n\": не (ne) means \"no\".",
+    "distractorNotes": { "A": "П is \"p\".", "C": "И is \"i\", as the \"ee\" in \"see\".", "D": "Р is \"r\", rolled. It looks like a Latin P." },
+    "source": "generated"
+  },
+  {
+    "id": "qs1.1-b", "objective": "BGS-1.1", "kLevel": "K2", "chapter": 1, "difficulty": 1,
+    "stem": "Read it letter by letter: what does ВОДА say?",
+    "options": ["boda", "voda", "vola", "bota"],
+    "answer": "B",
+    "why": "В is \"v\", О is \"o\", Д is \"d\", А is \"a\": voda, water (said vo-DA).",
+    "distractorNotes": { "A": "В looks like a Latin B, but it is \"v\". That is the classic first trap.", "C": "Д is \"d\"; \"l\" is Л.", "D": "В is \"v\" and Д is \"d\"; \"t\" is Т." },
+    "source": "generated"
+  },
+  {
+    "id": "qs1.1-c", "objective": "BGS-1.1", "kLevel": "K1", "chapter": 1, "difficulty": 2,
+    "stem": "What does normal Bulgarian writing NOT show you about a word?",
+    "options": ["Which letters it has", "Its stressed syllable", "How each letter sounds", "Where one word ends"],
+    "answer": "B",
+    "why": "Bulgarian is said as it is written, but the stress is not marked: learn it with each word (this course writes it in capitals: vo-DA).",
+    "distractorNotes": { "A": "The letters are all written.", "C": "Each letter has a fixed sound, so the letters do tell you how to say them.", "D": "Words are separated by spaces, as in English." },
+    "source": "generated"
+  },
+  {
+    "id": "qs1.1-d", "objective": "BGS-1.1", "kLevel": "K2", "chapter": 1, "difficulty": 2,
+    "stem": "Read it letter by letter: РЕСТОРАНТ. What is it?",
+    "options": ["a postcard", "a restaurant", "a pharmacy", "a parking place"],
+    "answer": "B",
+    "why": "Р is \"r\", Е \"e\", С \"s\", Т \"t\", О \"o\", Р \"r\", А \"a\", Н \"n\", Т \"t\": restorant, a restaurant.",
+    "distractorNotes": { "A": "Р looks like P and С like C, but they are \"r\" and \"s\".", "C": "Read the letters as Bulgarian: r-e-s-t-o-r-a-n-t.", "D": "Р is \"r\", not \"p\"." },
+    "source": "generated"
+  },
+  {
+    "id": "qs1.2-a", "objective": "BGS-1.2", "kLevel": "K2", "chapter": 1, "difficulty": 1,
+    "stem": "You walk into a shop at 11:00 and greet the shop assistant, a stranger. What do you say?",
+    "options": ["Чао!", "Лека нощ!", "Добър ден!", "Здравей!"],
+    "answer": "C",
+    "why": "Добър ден (DO-băr DEN) is the safe hello from late morning on, with anyone.",
+    "distractorNotes": { "A": "Чао is a casual goodbye, not a greeting for a stranger.", "B": "Лека нощ is good night: only when going to bed or leaving late.", "D": "Здравей is for one person you know well (ти). To a stranger: здравейте or добър ден." },
+    "source": "generated"
+  },
+  {
+    "id": "qs1.2-b", "objective": "BGS-1.2", "kLevel": "K2", "chapter": 1, "difficulty": 2,
+    "stem": "Which greeting is right for a group of friends?",
+    "options": ["здравей", "здравейте", "довиждане", "добро утро, чао"],
+    "answer": "B",
+    "why": "Здравейте (zdra-VEY-te) is for several people (and polite to one). Здравей is for just one person you know.",
+    "distractorNotes": { "A": "Здравей is to ONE person you know. For several, add -те: здравейте.", "C": "Довиждане means goodbye.", "D": "Добро утро is good morning, but чао is a goodbye: the two do not go together." },
+    "source": "generated"
+  },
+  {
+    "id": "qs1.2-c", "objective": "BGS-1.2", "kLevel": "K1", "chapter": 1, "difficulty": 1,
+    "stem": "What does довиждане (do-VIZH-da-ne) mean?",
+    "options": ["good evening", "goodbye", "good morning", "how are you?"],
+    "answer": "B",
+    "why": "Довиждане is goodbye, fine with anyone.",
+    "distractorNotes": { "A": "Good evening is добър вечер.", "C": "Good morning is добро утро.", "D": "How are you? is как си?" },
+    "source": "generated"
+  },
+  {
+    "id": "qs1.3-a", "objective": "BGS-1.3", "kLevel": "K2", "chapter": 1, "difficulty": 1,
+    "stem": "Someone says \"Благодаря!\" to you. What is the usual reply?",
+    "options": ["Моля.", "Да.", "Извинявай.", "Чао."],
+    "answer": "A",
+    "why": "Моля (MO-lya) means please, and also \"you're welcome\" after a thank you.",
+    "distractorNotes": { "B": "Да means yes.", "C": "Извинявай means sorry: nothing to apologise for here.", "D": "Чао is bye." },
+    "source": "generated"
+  },
+  {
+    "id": "qs1.3-b", "objective": "BGS-1.3", "kLevel": "K2", "chapter": 1, "difficulty": 2,
+    "stem": "You bump into a stranger on the street. What do you say?",
+    "options": ["Извинявай!", "Извинете!", "Мерси!", "Моля!"],
+    "answer": "B",
+    "why": "Извинете (iz-vi-NE-te) is the polite (вие) sorry or excuse me, right for a stranger.",
+    "distractorNotes": { "A": "Извинявай is the informal sorry, for someone you know (ти).", "C": "Мерси means thanks.", "D": "Моля is please or you're welcome." },
+    "source": "generated"
+  },
+  {
+    "id": "qs1.3-c", "objective": "BGS-1.3", "kLevel": "K2", "chapter": 1, "difficulty": 2,
+    "stem": "A Bulgarian shakes their head from side to side and says \"да\". What do they mean?",
+    "options": ["No", "Yes", "Maybe", "They did not understand"],
+    "answer": "B",
+    "why": "Да means yes. Many Bulgarians shake the head for yes and nod for no: trust the word, not the gesture.",
+    "distractorNotes": { "A": "The shake looks like \"no\" to most Europeans, but the word да is yes.", "C": "Да is a clear yes.", "D": "The head shake is a common way to say yes in Bulgaria." },
+    "source": "generated"
+  },
+  {
+    "id": "qs1.4-a", "objective": "BGS-1.4", "kLevel": "K1", "chapter": 1, "difficulty": 1,
+    "stem": "How do you say \"My name is Ivan\"?",
+    "options": ["Аз съм от Иван.", "Казвам се Иван.", "Как се казваш, Иван?", "Приятно ми е, Иван."],
+    "answer": "B",
+    "why": "Казвам се … (KAZ-vam se, literally \"I call myself\") is the usual way to give your name.",
+    "distractorNotes": { "A": "Аз съм от … means \"I am from …\".", "C": "That asks Ivan what his name is.", "D": "That means \"Nice to meet you, Ivan\"." },
+    "source": "generated"
+  },
+  {
+    "id": "qs1.4-b", "objective": "BGS-1.4", "kLevel": "K2", "chapter": 1, "difficulty": 2,
+    "stem": "You ask an older stranger for their name, politely. Which question fits?",
+    "options": ["Как се казваш?", "Как се казвате?", "Как си?", "Откъде си?"],
+    "answer": "B",
+    "why": "Как се казвате? (KAK se KAZ-va-te) is the polite (вие) form: the -те ending again.",
+    "distractorNotes": { "A": "Как се казваш? is the informal (ти) form, for someone you know or a child.", "C": "Как си? is how are you? (informal).", "D": "Откъде си? is where are you from? (informal)." },
+    "source": "generated"
+  },
+  {
+    "id": "qs1.4-c", "objective": "BGS-1.4", "kLevel": "K2", "chapter": 1, "difficulty": 2,
+    "stem": "Someone says \"Приятно ми е.\" What is a natural reply?",
+    "options": ["И на мен.", "Лека нощ.", "Не.", "Как се казваш?"],
+    "answer": "A",
+    "why": "Приятно ми е is nice to meet you; И на мен (i na MEN) is \"me too\".",
+    "distractorNotes": { "B": "Лека нощ is good night.", "C": "Не is no: rude here.", "D": "You would normally ask the name before saying nice to meet you." },
+    "source": "generated"
+  },
+  {
+    "id": "qs1.4-d", "objective": "BGS-1.4", "kLevel": "K1", "chapter": 1, "difficulty": 1,
+    "stem": "What does \"Добре, а ти?\" mean?",
+    "options": ["Hello, who are you?", "Fine, and you?", "Good night, and you?", "Thanks, goodbye."],
+    "answer": "B",
+    "why": "Добре (do-BRE) is fine or well; а ти? (a TI) is \"and you?\" to someone you know.",
+    "distractorNotes": { "A": "There is no greeting or name question in it.", "C": "Good night is лека нощ.", "D": "Thanks is благодаря; goodbye is довиждане." },
+    "source": "generated"
+  }
+]

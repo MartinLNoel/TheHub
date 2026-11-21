@@ -1,7 +1,7 @@
 // TheHub service worker: offline cache and updates.
 // VERSION must equal src/version.js (a unit test checks it). Bumping it changes this file's bytes,
 // which is how the phone notices a new version.
-const VERSION = '0.9.14';
+const VERSION = '0.9.15';
 const CACHE = `thehub-${VERSION}`;
 
 // The app shell, cached on install. Every file under src/ (except README.md), icons/ and content/
@@ -107,6 +107,9 @@ const PRECACHE = [
   'content/bulgarian/index.json',
   'content/bulgarian/alphabet.json',
   'content/bulgarian/reading.json',
+  'content/bulgarian/lessons-s1.json',
+  'content/bulgarian/questions-s1.json',
+  'content/bulgarian/cards-s1.json',
   'content/bulgarian/handled-feedback.json',
 ];
 
