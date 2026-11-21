@@ -42,7 +42,7 @@ test.beforeEach(async ({ context }) => {
 test('an alphabet practice round: letter → sound, one mistake, results saved', async ({ page }) => {
   await page.addInitScript(fakeSpeech, { bg: false });
   await open(page, '#/bulgarian');
-  await expect(page.getByTestId('bg-book-panel')).toContainText('Lessons start when your course book is added');
+  await expect(page.getByTestId('bg-alphabet-first')).toContainText('0 of 30 letters learned'); // the letters first (0.9.15)
   await expect(page.getByTestId('bg-alphabet-progress')).toHaveText('Alphabet: 0/30 letters learned');
 
   await page.locator('.subtab', { hasText: 'Alphabet' }).click();
@@ -115,34 +115,24 @@ test('Fridge → Bulgarian: a word from the kitchen becomes two-way cards; a car
   await page.locator('#nav [data-section="bulgarian"]').click();
   await expect(page.getByTestId('bg-home-word')).toHaveCount(1);
   await expect(page.getByTestId('bg-home-word')).toContainText('мляко — Milk');
-  await expect(page.getByTestId('bg-words-learned')).toHaveText('Words learned: 0 of 1');
-  await expect(page.getByTestId('bg-cards-link')).toHaveText('Cards (2 due)');
+  const cards = JSON.parse(readFileSync(new URL('../../content/bulgarian/cards-s1.json', import.meta.url), 'utf8'));
+  await expect(page.getByTestId('bg-words-learned')).toHaveText(`Words learned: 0 of ${cards.length + 1}`); // the starter course's cards too
 
-  // A card session: Bulgarian → English, then English → Bulgarian, each scheduled on its own.
+  // A card session (the starter course's cards come first, 0.9.15): the Bulgarian side with how to say it and 🔊.
   await page.getByTestId('bg-cards-link').click();
-  await expect(page.getByTestId('cards-left')).toHaveText('2 to go · food');
-  await expect(page.getByTestId('card-front')).toHaveText('мляко');
+  await expect(page.getByTestId('card-front')).toHaveText('здравей');
   await expect(page.getByTestId('card-front')).toHaveAttribute('lang', 'bg');
+  await expect(page.getByTestId('flashcard').getByTestId('card-say')).toHaveText('Say: zdra-VEY');
   const speak = page.getByTestId('flashcard').getByTestId('speak');
   await expect(speak).toBeVisible(); // the mocked bg-BG voice
   await speak.click();
-  expect(await page.evaluate(() => window.__spoken)).toEqual([{ text: 'мляко', lang: 'bg-BG' }]);
+  expect(await page.evaluate(() => window.__spoken)).toEqual([{ text: 'здравей', lang: 'bg-BG' }]);
   await page.getByTestId('card-show').click();
-  await expect(page.getByTestId('card-back')).toHaveText('Milk');
+  await expect(page.getByTestId('card-back')).toHaveText('hello (to one person you know)');
   await page.getByTestId('grade-good').click();
-
-  await expect(page.getByTestId('cards-left')).toHaveText('1 to go · food · reverse');
-  await expect(page.getByTestId('card-front')).toHaveText('Milk');
-  await expect(page.getByTestId('flashcard').getByTestId('speak')).toHaveCount(0); // English side
-  await page.getByTestId('card-show').click();
-  await expect(page.getByTestId('card-back')).toHaveText('мляко');
-  await expect(page.getByTestId('flashcard').getByTestId('speak')).toBeVisible();
-  await page.getByTestId('grade-good').click();
-  await expect(page.getByTestId('cards-done')).toContainText('All done for today');
+  await expect(page.getByTestId('card-front')).not.toHaveText('здравей');
 
   await page.locator('.subtab', { hasText: 'Home' }).click();
-  await expect(page.getByTestId('bg-words-learned')).toHaveText('Words learned: 1 of 1');
-  await expect(page.getByTestId('bg-cards-link')).toHaveText('Cards (0 due)');
   await expect(page.getByTestId('bg-streak')).toHaveText('Streak: 1 day');
 
   // Settings → Diagnostics reports the voice.
@@ -174,4 +164,18 @@ test('every Bulgarian screen fits the phone width and has 48 px touch targets', 
       expect(box.width, `${hash}: ${await targets.nth(i).textContent()}`).toBeGreaterThanOrEqual(48);
     }
   }
+});
+
+test('the starter course (0.9.15): the letters first, then lesson 1.1 and its quiz', async ({ page }) => {
+  await page.addInitScript(fakeSpeech, { bg: false });
+  await open(page, '#/bulgarian');
+  await expect(page.getByTestId('bg-alphabet-first')).toBeVisible();
+  await expect(page.getByTestId('bg-book-panel')).toHaveCount(0);
+  await expect(page.locator('.subtab', { hasText: 'Lessons' })).toBeVisible();
+  await page.getByTestId('study-start').click();
+  await expect(page.locator('#screen')).toContainText('Reading Bulgarian: start with the letters');
+  await page.getByTestId('session-next').click();
+  await expect(page.getByTestId('q-submit')).toBeVisible();
+  await open(page, '#/bulgarian/lessons');
+  await expect(page.locator('#screen')).toContainText('Who are you? A first conversation');
 });

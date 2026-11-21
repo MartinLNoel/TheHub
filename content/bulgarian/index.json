@@ -1,9 +1,25 @@
 {
-  "about": "The Bulgarian course. lessons, questions and cards list the course files per kind, in book order; chapters lists the book chapters written so far. All empty until the course book is added (docs/QUESTIONS.md Q-4, docs/bulgarian-content-guide.md). alphabet and reading are the book-independent alphabet trainer files.",
-  "chapters": [],
-  "lessons": [],
-  "questions": [],
-  "cards": [],
+  "about": "The Bulgarian course. lessons, questions and cards list the course files per kind, in course order; chapters lists the units written so far. Until the course book is added (docs/QUESTIONS.md Q-4), the course is the starter course (files *-s<N>.json, ids s<N>.k, objectives BGS-<N>.<k>), written from general knowledge in our own words (docs/bulgarian-content-guide.md). alphabet and reading are the alphabet trainer files.",
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "First words: reading, hello, please and thank you, who you are",
+      "files": {
+        "lessons": "lessons-s1.json",
+        "questions": "questions-s1.json",
+        "cards": "cards-s1.json"
+      }
+    }
+  ],
+  "lessons": [
+    "lessons-s1.json"
+  ],
+  "questions": [
+    "questions-s1.json"
+  ],
+  "cards": [
+    "cards-s1.json"
+  ],
   "alphabet": "alphabet.json",
   "reading": "reading.json"
 }

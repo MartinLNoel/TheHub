@@ -7,7 +7,9 @@ Where things stand and what is next. Newest state at the top; history is in `CHA
 **Correction:** 0.9.12 (the pet) **was pushed** (GitHub's `main` was at `c7ca99b` on 2026-11-21), although the
 notes of 2026-11-17 said "not pushed". **0.9.13, daily checks: pushed and live 2026-11-21** (CI green). Martin's
 first step: open "History and edit ›" under the check and give it his name. **0.9.14, the word of the day (A1):
-built 2026-11-21, on local `main`, not pushed.** If no 🔊 shows on his phone, it has no Bulgarian voice (Q-22;
+live 2026-11-21** (CI green). **0.9.15, the starter course unit 1 (A2): built 2026-11-21, on local `main`, not
+pushed. Next: Martin studies unit 1 and says whether the style is right; no unit 2 before that**
+(`docs/bulgarian-content-guide.md`, "The starter course", lists the proposed units). If no 🔊 shows on his phone, it has no Bulgarian voice (Q-22;
 Settings → Diagnostics says): installing one in the phone's text-to-speech settings would add it.
 
 Martin's new ideas (2026-11-21), with his choices from the options Claude offered. Not started; the economic
@@ -19,7 +21,7 @@ sources meanwhile). Martin: "I basically am a complete beginner", so **the alpha
    stressed syllable marked (e.g. ZDRA-vey), a speak button (the phone's Bulgarian voice, `src/core/speech.js`),
    and **quiz before reveal**: the Bulgarian first, tap to see the meaning, "I knew it" / "Not yet" adds it to the
    review cards. Needs a stress field on the reading words (content schema) and a check that every word has one.
-2. **A beginner course from free, freely usable sources:** the alphabet trainer (exists) as step 1, then themed
+2. **Unit 1 done 2026-11-21 (0.9.15); waits for Martin's verdict on the style.** **A beginner course from free, freely usable sources:** the alphabet trainer (exists) as step 1, then themed
    units of the most common words (greetings, numbers, food, family, travel) and basic grammar (gender, plurals,
    the definite article ending, present tense), all with Latin, stress and audio. Written in the house style
    (`docs/bulgarian-content-guide.md`, no copied text); aligned with the book when it arrives (Q-4).
