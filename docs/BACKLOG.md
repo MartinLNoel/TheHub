@@ -7,8 +7,7 @@ Where things stand and what is next. Newest state at the top; history is in `CHA
 **Correction:** 0.9.12 (the pet) **was pushed** (GitHub's `main` was at `c7ca99b` on 2026-11-21), although the
 notes of 2026-11-17 said "not pushed". **0.9.13, daily checks: pushed and live 2026-11-21** (CI green). Martin's
 first step: open "History and edit ›" under the check and give it his name. **0.9.14, the word of the day (A1):
-live 2026-11-21** (CI green). **0.9.15, the starter course unit 1 (A2): built 2026-11-21, on local `main`, not
-pushed. Next: Martin studies unit 1 and says whether the style is right; no unit 2 before that**
+live 2026-11-21** (CI green). **0.9.15, the starter course unit 1 (A2): built 2026-11-21, pushed 2026-11-23. Next: Martin studies unit 1 and says whether the style is right; no unit 2 before that**
 (`docs/bulgarian-content-guide.md`, "The starter course", lists the proposed units). If no 🔊 shows on his phone, it has no Bulgarian voice (Q-22;
 Settings → Diagnostics says): installing one in the phone's text-to-speech settings would add it.
 

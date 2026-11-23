@@ -49,8 +49,7 @@ Gym's home plan on, a fresh start (gainz-tracker history not imported; gainz-tra
 **Pushed: 0.9.12** (the companion pet; found pushed on 2026-11-21), and before it the today strip and market clock,
 the weather on the home screen, food and calories in the Fridge with recipes by link (Martin's two Sunday-prep
 recipes were given to him as links, copies in `private/recipes/`). **Live: 0.9.14** (daily checks; the word of the day with pronunciation and a quiz, 2026-11-21).
-**Committed on local `main`, NOT pushed: 0.9.15** (the Bulgarian starter course, unit 1; unit 2 waits for Martin's
-verdict on unit 1). **Next:** Martin's other new ideas of 2026-11-21 (top of `docs/BACKLOG.md`: a daily mixed review,
+**Pushed 2026-11-23: 0.9.15** (the Bulgarian starter course, unit 1; unit 2 waits for Martin's verdict on unit 1). **Next:** Martin's other new ideas of 2026-11-21 (top of `docs/BACKLOG.md`: a daily mixed review,
 ISTQB readiness, more to do with the pet) and the economic calendar (needs a separate small public repo with a
 scheduled GitHub Action: ask Martin to create it, or for permission to). Order to agree with Martin. Open with Martin: Q-4 (the Bulgarian book,
 now named: "Learn Bulgarian the Easy Way", Doncheva, Zagorchev, Georgiev), Q-25, Q-26, and the older ones.
