@@ -36,7 +36,7 @@ describe('module contract', () => {
   });
 });
 
-describe('program data is identical to gainz-tracker', () => {
+describe("program data is identical to gainz-tracker (but the reps)", () => {
   // Compare against the constants in gainz-tracker's app.js, when it is on this PC.
   const gainzPath = join(ROOT, '..', 'gainz-tracker', 'app.js');
   let src = null;
@@ -55,8 +55,10 @@ describe('program data is identical to gainz-tracker', () => {
     const s = src.replace(/\r\n/g, '\n');
     src = s;
     expect(PROGRAM).toEqual(grab('PROGRAM', '{', '}'));
-    expect(WORKOUTS).toEqual(grab('WORKOUTS', '{', '}'));
-    expect(HOME_WORKOUTS).toEqual(grab('HOME_WORKOUTS', '{', '}'));
+    // Except the reps: every exercise has a range since 2026-12-01 (Martin's rule; gym-weights.test.js).
+    const noReps = (o) => JSON.parse(JSON.stringify(o, (k, v) => (k === 'reps' ? undefined : v)));
+    expect(noReps(WORKOUTS)).toEqual(noReps(grab('WORKOUTS', '{', '}')));
+    expect(noReps(HOME_WORKOUTS)).toEqual(noReps(grab('HOME_WORKOUTS', '{', '}')));
     expect(QUICK_FOODS).toEqual(grab('QUICK_FOODS', '[', ']'));
   });
 

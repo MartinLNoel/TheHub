@@ -1,7 +1,7 @@
 // The Bulgarian module (Part 7, before the book): the alphabet and reading content, Cyrillic through
 // backup and export, two-way cards, accept (hub.offer) and the 🔊 button.
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import bulgarian, { todayCard } from '../../src/modules/bulgarian/index.js';
 import {
@@ -64,21 +64,27 @@ describe('content/bulgarian: the alphabet', () => {
     }
   });
 
+  it('never mentions Russian: Martin does not know it (2026-12-01)', () => {
+    const files = readdirSync(DIR).filter((f) => f.endsWith('.json')).map((f) => join(DIR, f));
+    files.push(join(ROOT, 'src', 'modules', 'bulgarian', 'screens.js'), join(ROOT, 'src', 'modules', 'bulgarian', 'word-of-day.js'));
+    for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(/russia/i);
+  });
+
   it('passes the trainer check with no problems (letters and reading words)', () => {
     expect(checkTrainer(ALPHABET, READING).problems).toEqual([]);
   });
 
-  it('spells the sounds the learner traps need, with a note for Russian readers', () => {
+  it('spells the sounds the learner traps need, in Bulgarian terms only', () => {
     const by = Object.fromEntries(LETTERS.map((l) => [l.upper, l]));
     expect(by['Щ'].latin).toBe('sht');
-    expect(by['Щ'].russian).toMatch(/sht/);
-    expect(by['Ъ'].russian).toMatch(/vowel/);
+    expect(by['Щ'].approx).toMatch(/sht/);
+    expect(by['Ъ'].approx).toMatch(/vowel/);
     expect(by['Ъ'].latin).toBe('ă');
-    expect(by['Ь'].russian).toMatch(/only before О/);
+    expect(by['Ь'].approx).toMatch(/only ever comes before О/);
     expect(by['Ь'].example.bg).toContain('ьо');
-    expect(by['Е'].russian).toMatch(/ye/);
-    expect(by['О'].russian).toBeTruthy();
-    expect(ALPHABET.notes.join(' ')).toMatch(/no Ё, Ы or Э/);
+    expect(by['Е'].approx).toMatch(/start of a word/);
+    expect(by['О'].approx).toMatch(/Unstressed it stays/);
+    expect(ALPHABET.notes.join(' ')).toMatch(/Five letters need extra care/);
     // Every letter appears in its own example word.
     for (const l of LETTERS) expect(l.example.bg.toLocaleLowerCase('bg'), l.id).toContain(l.lower);
   });
@@ -132,6 +138,7 @@ describe('the trainer check rejects bad content', () => {
     ['no sound', { sound: '' }, /sound is required/],
     ['no example', { example: { bg: 'аз' } }, /example/],
     ['bad id', { id: 'А' }, /id/],
+    ['a Russian note', { russian: 'In Russian…' }, /no Russian notes/],
   ])('letter: %s', (_n, change, pattern) => {
     expect(letterProblems({ ...good, ...change }).join('\n')).toMatch(pattern);
   });

@@ -531,7 +531,6 @@ summary { min-height: var(--tap); display: flex; align-items: center; cursor: po
 .bg-letter:last-child { border-bottom: 0; }
 .bg-letter summary { min-height: var(--tap); display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
 .bg-letter__glyph { font-size: 1.5rem; font-weight: 800; min-width: 3.5rem; }
-.bg-russian { border-left: 3px solid var(--warn-border); padding-left: 0.5rem; }
 .bg-deck { list-style: none; padding: 0; }
 .bg-deck__item { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding: 0.25rem 0; }
 .bg-deck__item:last-child { border-bottom: 0; }

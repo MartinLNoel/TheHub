@@ -12,6 +12,7 @@ import {
   formatDate, getStreak, initExInputs, isHomePlan, logWorkout, nextStage, proteinTarget, sessionsThisWeek,
   sessionsUntilPhase2, setBodyweight, setProgram, targetSessions, toggleOfficeDay, upgradePhase,
   weekStatus, workoutFor, currentStep, ladderOf, pbKey, readyToMoveUp, stepName,
+  dumbbellOrder, plannedWeight, readyForMoreWeight,
 } from './logic.js';
 
 // Screen state that is not stored (as in gainz-tracker: it lives until the app closes).
@@ -267,8 +268,19 @@ function renderWorkout(c) {
   const target = proteinTarget(data);
   const protein = fridgeDay(c.hub).totals.protein;
 
-  const exercises = workout.exercises.map((ex, exIdx) => {
-    const prevPart = workout.exercises[exIdx - 1]?.part;
+  // The add-on in the order that changes the plates least; each weighted exercise says whether to change them.
+  const weightOf = (ex) => plannedWeight(data, ex, dayName);
+  const ordered = home ? dumbbellOrder(workout.exercises, weightOf) : workout.exercises;
+  let inHand = 0;
+  const exercises = ordered.map((ex, exIdx) => {
+    const prevPart = ordered[exIdx - 1]?.part;
+    const kg = home ? weightOf(ex) : 0;
+    const dumbbells = kg > 0
+      ? h('p', { class: 'gym-ex__dumbbells muted gym-small', 'data-testid': `gym-dumbbells-${exIdx}` },
+          kg === inHand ? `Same dumbbells: ${kg} kg, no change` : inHand > 0 ? `Change the dumbbells: ${inHand} → ${kg} kg` : `Dumbbells: ${kg} kg`)
+      : null;
+    if (kg > 0) inHand = kg;
+    const moreWeight = readyForMoreWeight(data, ex);
     const partLabel = ex.part && ex.part !== prevPart ? h('h3', { class: 'gym-section gym-part' }, PART_LABELS[ex.part]) : null;
     const ladder = ladderOf(ex);
     const saved = ladder ? currentStep(data, ex) : null;
@@ -313,11 +325,13 @@ function renderWorkout(c) {
               'div',
               { class: 'gym-ex__meta' },
               `${ex.sets} sets · ${ex.reps} reps · `,
+              moreWeight ? [h('span', { class: 'gym-hl', 'data-testid': `gym-more-weight-${exIdx}` }, '⬆ Add weight'), ' · '] : null,
               h('span', { class: 'gym-hl' }, ex.muscle),
               pb ? [' · PB: ', h('span', { class: 'gym-hl' }, `${pb.weight}kg × ${pb.reps}`)] : null,
             ),
           ),
         ),
+        dumbbells,
         ex.demo ? demoBlock(ex) : null,
         ladder ? stepPicker(c, ex, step, saved) : null,
         h('div', { class: 'gym-sets' }, sets),

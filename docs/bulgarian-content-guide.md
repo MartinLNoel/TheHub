@@ -29,7 +29,7 @@ Independent of the book, in our own words, and not pretending to follow it:
 | File | Holds | Checked by |
 |---|---|---|
 | `content/bulgarian/index.json` | the manifest: `chapters` (book chapters written so far), `lessons`, `questions`, `cards` (file lists in book order), `alphabet`, `reading` (trainer files); all course lists are **empty** until the book | `tests/unit/bulgarian.test.js`, `study-content.test.js` |
-| `content/bulgarian/alphabet.json` | `notes` and the 30 `letters`: `{ id, upper, lower, latin, sound, approx, example: { bg, latin, en }, russian? }` | 30 letters by code point, in order; unique sounds; example Latin forms |
+| `content/bulgarian/alphabet.json` | `notes` and the 30 `letters`: `{ id, upper, lower, latin, sound, approx, example: { bg, latin, en } }` | 30 letters by code point, in order; unique sounds; example Latin forms |
 | `content/bulgarian/reading.json` | 42 short everyday words for reading practice: `{ id, bg, latin, en, topic, note? }` (greetings, courtesy, numbers 1–10, food and drink, people, places) | only Bulgarian letters; `latin` must be what the letters spell |
 
 The Latin forms use the app's letter-by-letter spelling (the alphabet's `latin` field): the official Bulgarian
@@ -90,6 +90,9 @@ he is a complete beginner, so **the letters come first**. The starter course is 
 
 - Short paragraphs; one idea per lesson section; English explanations, Bulgarian examples marked with their Latin
   form the first time a word appears.
-- Point out where Bulgarian differs from Russian when Martin could be misled (as the alphabet's `russian` notes do).
+- **No Russian, anywhere:** no comparisons, examples or fun facts from Russian. Martin: "I dont know russian nor
+  trying to learn it" (2026-12-01). Explain Bulgarian on its own terms, with English sounds; this also holds when
+  Claude teaches him in a chat (Ask Claude). The content check rejects a `russian` field and a test scans every
+  content file for the word.
 - Mark stress only when you are sure of it.
 - No personal data (Martin's answers, notes) in content files or commits.

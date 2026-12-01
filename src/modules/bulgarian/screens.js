@@ -46,7 +46,7 @@ function problemsNote(problems) {
   );
 }
 
-const letterAsk = (l) => ({ kind: 'card', card: { topic: 'Cyrillic alphabet', front: `${l.upper} ${l.lower}`, back: `${l.sound}. ${l.approx}${l.russian ? ` ${l.russian}` : ''}` }, reverse: false });
+const letterAsk = (l) => ({ kind: 'card', card: { topic: 'Cyrillic alphabet', front: `${l.upper} ${l.lower}`, back: `${l.sound}. ${l.approx}` }, reverse: false });
 const wordAsk = (w) => ({ kind: 'card', card: { topic: `reading practice (${w.topic})`, front: w.bg, back: `${w.latin}: ${w.en}` }, reverse: false });
 
 // ---------- home ----------
@@ -173,7 +173,6 @@ export async function renderAlphabet(ctx) {
             { class: 'bg-letter', 'data-testid': 'bg-letter', 'data-letter': l.id },
             h('summary', {}, bgText('span', { class: 'bg-letter__glyph' }, `${l.upper} ${l.lower}`), ` ${l.sound}${letterLearned(st.data, l.id) ? ' ✓' : ''}`),
             h('p', {}, l.approx),
-            l.russian ? h('p', { class: 'bg-russian' }, h('strong', {}, 'If you know Russian: '), l.russian) : null,
             h('p', {}, 'Example: ', bgText('strong', {}, l.example.bg), ` (${l.example.latin}) — ${l.example.en} `, say(l.example.bg)),
             askButtons(ctx, () => buildAskMessage(COURSE, letterAsk(l))),
             feedbackBox(st, { targetId: `letter-${l.id}`, targetKind: 'letter' }),
@@ -213,7 +212,6 @@ export async function renderPractice(ctx, { rng = Math.random } = {}) {
       ? [h('p', {}, bgText('strong', {}, it.bg), ` = ${it.latin}: ${it.en} `, say(it.bg)), it.note ? h('p', { class: 'muted' }, it.note) : null]
       : [
           h('p', {}, bgText('strong', {}, `${it.upper} ${it.lower}`), `: ${it.approx}`),
-          it.russian ? h('p', { class: 'bg-russian' }, h('strong', {}, 'If you know Russian: '), it.russian) : null,
           h('p', {}, 'Example: ', bgText('strong', {}, it.example.bg), ` (${it.example.latin}) — ${it.example.en} `, say(it.example.bg)),
         ];
 
