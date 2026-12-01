@@ -2,6 +2,30 @@
 
 Dated entries, newest first.
 
+## 2026-12-01 — Martin's feedback: rep ranges, fewer dumbbell changes, no Russian (version 0.9.16)
+
+Branch `feedback/gym-reps-no-russian`. Martin's words: "Always give me a range of reps so that I know when to
+increase the weight"; "Organize the exercise so that I don't have to change the weights of the dumbbell often";
+"No russian [...] I dont know russian nor trying to learn it".
+
+- **Gym: a rep range on every exercise** of every plan (the home plan, gainz-tracker's gym and home versions;
+  e.g. split squat 8 → 8–12/leg, glute bridge 10 → 10–15, pull-ups "Max" → 3–8). gainz-tracker parity is now checked
+  without the reps.
+- **Gym: "⬆ Add weight"** shows by an exercise when its last session was done with weight and every set reached the
+  top of the range (`readyForMoreWeight`; ladders keep their own move-up rule).
+- **Gym: fewer dumbbell changes.** On the home plan the arm + shoulder add-on is ordered by the weights the session
+  will use (last logged, else the starting load): first the weight already on the dumbbells from the main block,
+  then heaviest to lightest; the main block keeps its order (`dumbbellOrder`, `plannedWeight`). Each weighted
+  exercise says "Dumbbells: X kg", "Same dumbbells: X kg, no change" or "Change the dumbbells: X → Y kg". The order
+  only saves changes when exercises share a weight, so the add-ons' loads matter too (a suggestion to Martin, not
+  a code change).
+- **Bulgarian: no Russian.** The alphabet's five "If you know Russian" notes and the note comparing the letters to
+  Russian are gone; their Bulgarian facts moved into the letters' own descriptions (an unstressed О stays "o", Ъ is
+  a common vowel) and a new note. The content check rejects a `russian` field, a test scans every Bulgarian content
+  file for the word, and the content guide's house style says it (also for Claude teaching in a chat).
+- Tests: `tests/unit/gym-weights.test.js` (ranges, add weight, the order, the screen) and the Bulgarian checks;
+  each fails on the old code.
+
 ## 2026-11-21 — Bulgarian starter course, unit 1 (version 0.9.15)
 
 Branch `bulgarian/starter-course`, item A2 of Martin's ideas of 2026-11-21. Martin cannot give Claude the book's

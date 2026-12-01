@@ -2,6 +2,14 @@
 
 Where things stand and what is next. Newest state at the top; history is in `CHANGELOG.md`.
 
+## 2026-12-01: Martin's feedback built (0.9.16, committed and merged to `main`, not pushed)
+
+Rep ranges on every Gym exercise with an "⬆ Add weight" hint, the add-on ordered for fewer dumbbell changes with a
+change cue per exercise, and no Russian in the Bulgarian content (CHANGELOG 0.9.16). **Next: Martin says push.**
+Open with Martin: the order only helps when add-on exercises share a weight; the loads he logs differ on most days
+(his logs are in the backup clone in `private/`). Claude suggested in the chat of 2026-12-01 that he use one weight
+for the add-on exercises that can share it; his answer may change the plan's starting loads.
+
 ## 2026-11-21: daily checks built; new ideas decided with Martin
 
 **Correction:** 0.9.12 (the pet) **was pushed** (GitHub's `main` was at `c7ca99b` on 2026-11-21), although the

@@ -212,6 +212,55 @@ export function readyToMoveUp(data, ex, step) {
   return false;
 }
 
+// ============================================================
+// WEIGHTS: when to add weight, and an order that changes the dumbbell plates as little as possible
+// ============================================================
+
+/**
+ * True when the last session with this (non-ladder) exercise was done with weight and reached the top
+ * of the rep range on every set: next time, add weight (Martin's rule, 2026-12-01).
+ */
+export function readyForMoreWeight(data, ex) {
+  if (ladderOf(ex)) return false;
+  const top = topOfRange(ex.reps);
+  for (const log of data.workoutLogs) {
+    const done = log.exercises.find((e) => e.name === ex.name);
+    if (!done) continue;
+    return done.sets.length >= ex.sets && done.sets.some((s) => s.weight > 0) && done.sets.every((s) => s.reps >= top);
+  }
+  return false;
+}
+
+/**
+ * The kg this session will most likely use: the first set of the last time this day was logged, or the
+ * plan's starting load ("5 kg · both DBs…" → 5; "0 kg at first, then…" → 0). 0 = bodyweight.
+ */
+export function plannedWeight(data, ex, dayName) {
+  const logged = parseFloat(initExInputs(data, ex, dayName)[0]?.weight);
+  if (Number.isFinite(logged)) return logged;
+  const start = parseFloat(ex.load || '');
+  return Number.isFinite(start) ? start : 0;
+}
+
+/**
+ * The day's exercises with the arm + shoulder add-on in the order that changes the plates least
+ * (Martin, 2026-12-01: "Organize the exercise so that I don't have to change the weights of the dumbbell
+ * often"). The add-on exercises are free to swap; the main block keeps its order. Equal weights go
+ * together: first the weight the dumbbells already have from the main block, then heaviest to lightest
+ * (taking plates off is quicker than putting them on), bodyweight last. Ties keep the plan's order.
+ */
+export function dumbbellOrder(exercises, weightOf) {
+  const first = exercises.findIndex((e) => e.part === 'add');
+  if (first < 0) return exercises.slice();
+  const before = exercises.slice(0, first);
+  const addOn = exercises.slice(first).filter((e) => e.part === 'add');
+  const after = exercises.slice(first).filter((e) => e.part !== 'add');
+  const inHand = [...before].reverse().map(weightOf).find((w) => w > 0) ?? 0;
+  const rank = (w) => (w === inHand && w > 0 ? Infinity : w);
+  const sorted = addOn.map((e, i) => ({ e, i, w: weightOf(e) })).sort((a, b) => rank(b.w) - rank(a.w) || a.i - b.i);
+  return [...before, ...sorted.map((x) => x.e), ...after];
+}
+
 /** Personal bests of a ladder are kept per step: "Push-up ladder · step 3". */
 export function pbKey(name, step) {
   return Number.isInteger(step) ? `${name} · step ${step}` : name;

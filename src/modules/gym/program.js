@@ -1,5 +1,7 @@
 // The Gym program data, copied unchanged from gainz-tracker (app.js, "DATA" and "FIGHTER").
-// Keep it identical to gainz-tracker: these are Martin's program rules (see the coaching guide in Notion).
+// Keep it identical to gainz-tracker: these are Martin's program rules (see the coaching guide in Notion),
+// except the reps: since 2026-12-01 every exercise in every plan has a range ("8–12"); the top of the range says
+// when to add weight (Martin: "Always give me a range of reps so that I know when to increase the weight").
 // HOME_PROGRAM and HOME_PLAN, below, are TheHub's own: the home plan, chosen with the program switch.
 // STAGES (the Fighter) is TheHub's own too, since 2026-11-14.
 import { SEASON_1 } from './story/season1.js';
@@ -24,10 +26,10 @@ export const WORKOUTS = {
       { name: "Incline Chest Press", sets: 3, reps: "8–10", muscle: "Chest" },
       { name: "Lat Pulldown", sets: 3, reps: "8–10", muscle: "Back" },
       { name: "Overhead Press", sets: 3, reps: "8–10", muscle: "Shoulders" },
-      { name: "Seated Row", sets: 3, reps: "10", muscle: "Back" },
+      { name: "Seated Row", sets: 3, reps: "8–12", muscle: "Back" },
       { name: "Lateral Raises", sets: 3, reps: "12–15", muscle: "Shoulders" },
-      { name: "EZ Bar / DB Curl", sets: 3, reps: "10", muscle: "Biceps" },
-      { name: "Triceps Rope Pushdown", sets: 3, reps: "12", muscle: "Triceps" }
+      { name: "EZ Bar / DB Curl", sets: 3, reps: "8–12", muscle: "Biceps" },
+      { name: "Triceps Rope Pushdown", sets: 3, reps: "10–15", muscle: "Triceps" }
     ]
   },
   "Lower A": {
@@ -35,7 +37,7 @@ export const WORKOUTS = {
     exercises: [
       { name: "Leg Press", sets: 4, reps: "8–10", muscle: "Quads" },
       { name: "Hamstring Curl", sets: 3, reps: "10–12", muscle: "Hamstrings" },
-      { name: "Walking Lunges", sets: 2, reps: "24 steps", muscle: "Legs" },
+      { name: "Walking Lunges", sets: 2, reps: "20–24 steps", muscle: "Legs" },
       { name: "Calf Raises", sets: 3, reps: "20–25", muscle: "Calves" },
       { name: "Plank", sets: 3, reps: "50–60s", muscle: "Core" }
     ]
@@ -46,7 +48,7 @@ export const WORKOUTS = {
       { name: "Flat Chest Press", sets: 3, reps: "8–10", muscle: "Chest" },
       { name: "Lat Pulldown (Wide)", sets: 3, reps: "8–10", muscle: "Back" },
       { name: "Dumbbell Lateral Raises", sets: 3, reps: "12–15", muscle: "Shoulders" },
-      { name: "Rear Delt Machine", sets: 3, reps: "15", muscle: "Shoulders" },
+      { name: "Rear Delt Machine", sets: 3, reps: "12–20", muscle: "Shoulders" },
       { name: "Incline DB Curl", sets: 3, reps: "10–12", muscle: "Biceps" },
       { name: "Tricep Bar Pushdown", sets: 3, reps: "10–12", muscle: "Triceps" }
     ]
@@ -58,7 +60,7 @@ export const WORKOUTS = {
       { name: "Hamstring Curl", sets: 3, reps: "10–12", muscle: "Hamstrings" },
       { name: "Glute Kickback", sets: 3, reps: "12–15", muscle: "Glutes" },
       { name: "Calf Raise Machine", sets: 3, reps: "20–25", muscle: "Calves" },
-      { name: "Torso Rotation", sets: 3, reps: "15/side", muscle: "Core" }
+      { name: "Torso Rotation", sets: 3, reps: "12–15/side", muscle: "Core" }
     ]
   }
 };
@@ -68,31 +70,31 @@ export const HOME_WORKOUTS = {
     { name: "Push-ups (incline)", sets: 4, reps: "10–15", muscle: "Chest" },
     { name: "Pike Push-ups", sets: 3, reps: "10–12", muscle: "Shoulders" },
     { name: "Doorframe Row / Towel Row", sets: 3, reps: "10–12", muscle: "Back" },
-    { name: "Lateral Raises (bottles)", sets: 3, reps: "15", muscle: "Shoulders" },
+    { name: "Lateral Raises (bottles)", sets: 3, reps: "12–20", muscle: "Shoulders" },
     { name: "DB / Improvised Curl", sets: 3, reps: "10–12", muscle: "Biceps" },
     { name: "Diamond Push-ups", sets: 3, reps: "10–12", muscle: "Triceps" }
   ],
   "Lower A": [
-    { name: "Goblet Squat / BW Squat", sets: 4, reps: "15", muscle: "Quads" },
-    { name: "Romanian Deadlift (bottles)", sets: 3, reps: "12", muscle: "Hamstrings" },
-    { name: "Walking Lunges", sets: 3, reps: "24 steps", muscle: "Legs" },
+    { name: "Goblet Squat / BW Squat", sets: 4, reps: "12–20", muscle: "Quads" },
+    { name: "Romanian Deadlift (bottles)", sets: 3, reps: "10–15", muscle: "Hamstrings" },
+    { name: "Walking Lunges", sets: 3, reps: "20–24 steps", muscle: "Legs" },
     { name: "Calf Raises (step)", sets: 3, reps: "25–30", muscle: "Calves" },
-    { name: "Plank", sets: 3, reps: "60s", muscle: "Core" }
+    { name: "Plank", sets: 3, reps: "45–60s", muscle: "Core" }
   ],
   "Upper B": [
     { name: "Wide Push-ups", sets: 4, reps: "12–15", muscle: "Chest" },
-    { name: "Pull-ups / Negative Pull-ups", sets: 3, reps: "Max", muscle: "Back" },
-    { name: "Arnold Press (bottles)", sets: 3, reps: "12", muscle: "Shoulders" },
-    { name: "Face Pulls (band/towel)", sets: 3, reps: "15", muscle: "Rear Delt" },
-    { name: "Hammer Curl (bottles)", sets: 3, reps: "12", muscle: "Biceps" },
+    { name: "Pull-ups / Negative Pull-ups", sets: 3, reps: "3–8", muscle: "Back" },
+    { name: "Arnold Press (bottles)", sets: 3, reps: "10–15", muscle: "Shoulders" },
+    { name: "Face Pulls (band/towel)", sets: 3, reps: "12–20", muscle: "Rear Delt" },
+    { name: "Hammer Curl (bottles)", sets: 3, reps: "10–15", muscle: "Biceps" },
     { name: "Tricep Dips (chair)", sets: 3, reps: "12–15", muscle: "Triceps" }
   ],
   "Lower B": [
-    { name: "Jump Squats / Pistol Squats", sets: 4, reps: "10", muscle: "Quads" },
-    { name: "Nordic Curls (if possible)", sets: 3, reps: "8", muscle: "Hamstrings" },
-    { name: "Glute Bridges", sets: 3, reps: "15", muscle: "Glutes" },
-    { name: "Single-leg Calf Raises", sets: 3, reps: "20", muscle: "Calves" },
-    { name: "Russian Twists", sets: 3, reps: "15/side", muscle: "Core" }
+    { name: "Jump Squats / Pistol Squats", sets: 4, reps: "8–12", muscle: "Quads" },
+    { name: "Nordic Curls (if possible)", sets: 3, reps: "5–8", muscle: "Hamstrings" },
+    { name: "Glute Bridges", sets: 3, reps: "12–20", muscle: "Glutes" },
+    { name: "Single-leg Calf Raises", sets: 3, reps: "15–20", muscle: "Calves" },
+    { name: "Russian Twists", sets: 3, reps: "12–15/side", muscle: "Core" }
   ]
 };
 
@@ -151,8 +153,8 @@ export const HOME_PLAN = {
     exercises: [
       ladder("push", main("Push-up ladder", "5–8", "Chest", "pushup")),
       main("Bent-over dumbbell row", "10–15", "Back", "bentrow", "5 kg · both DBs, 2.5 each side"),
-      main("Split squat", "8/leg", "Legs", "splitsquat"),
-      main("Glute bridge", "10", "Glutes", "bridge"),
+      main("Split squat", "8–12/leg", "Legs", "splitsquat"),
+      main("Glute bridge", "10–15", "Glutes", "bridge"),
       main("Single-leg calf raise", "15–20/leg", "Calves", "calf"),
       main("Plank", "30–60s", "Core", "plank"),
       main("Reverse crunch", "10–15", "Lower abs", "revcrunch"),
@@ -166,8 +168,8 @@ export const HOME_PLAN = {
     exercises: [
       ladder("pike", main("Pike push-up ladder", "5–8", "Shoulders", "pike")),
       main("Floor pullover", "10–15", "Lats", "pullover", "7.5 kg · one DB, 2.5 + 1.25 each side"),
-      main("Bulgarian split squat", "8/leg", "Legs", "bulgarian"),
-      main("Single-leg Romanian deadlift", "10/leg", "Hamstrings", "slrdl", "0 kg at first, then 7.5 kg · one DB, 2.5 + 1.25 each side"),
+      main("Bulgarian split squat", "8–12/leg", "Legs", "bulgarian"),
+      main("Single-leg Romanian deadlift", "8–12/leg", "Hamstrings", "slrdl", "0 kg at first, then 7.5 kg · one DB, 2.5 + 1.25 each side"),
       main("Single-leg calf raise", "15–20/leg", "Calves", "calf"),
       main("Side plank", "30–45s/side", "Core", "sideplank"),
       main("Lying leg raise", "8–12", "Lower abs", "legraise"),
@@ -181,11 +183,11 @@ export const HOME_PLAN = {
     exercises: [
       ladder("dip", main("Chair dip ladder", "8–12", "Triceps", "dip")),
       main("One-arm dumbbell row", "8–12/side", "Back", "dbrow", "10 kg · one DB, 2.5 + 2.5 each side"),
-      main("Slow squat", "12", "Legs", "squat"),
-      main("Single-leg glute bridge", "10/leg", "Glutes", "slbridge"),
+      main("Slow squat", "10–15", "Legs", "squat"),
+      main("Single-leg glute bridge", "8–12/leg", "Glutes", "slbridge"),
       main("Single-leg calf raise", "15–20/leg", "Calves", "calf"),
       main("Hollow hold", "20–30s", "Core", "hollow"),
-      main("Dead bug", "8/side", "Lower abs", "deadbug"),
+      main("Dead bug", "6–10/side", "Lower abs", "deadbug"),
       addOn("Concentration curl", "8–12/arm", "Biceps", "conc", "5 kg · one DB, 2.5 each side"),
       addOn("Floor skull crusher", "10–15", "Triceps", "skull", "2.5 kg · both DBs, 1.25 each side"),
       addOn("Lateral raise", "12–20", "Shoulders", "lateral", "2.5 kg · both DBs, 1.25 each side")

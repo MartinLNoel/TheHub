@@ -14,7 +14,7 @@ const isCyrillicLetter = (ch) => typeof ch === 'string' && [...ch].length === 1 
 /** Characters a reading word may hold besides the alphabet's letters. */
 const WORD_EXTRAS = /^[ \-?!,.]$/;
 
-/** letter { id, upper, lower, latin, sound, approx, example: { bg, latin, en }, russian? } */
+/** letter { id, upper, lower, latin, sound, approx, example: { bg, latin, en } } (no Russian notes: Martin, 2026-12-01) */
 export function letterProblems(l) {
   if (!isObject(l)) return ['is not an object'];
   const p = [];
@@ -23,7 +23,7 @@ export function letterProblems(l) {
   if (!isCyrillicLetter(l.lower)) p.push('lower must be one Cyrillic letter');
   if (isCyrillicLetter(l.upper) && isCyrillicLetter(l.lower) && l.upper.toLocaleLowerCase('bg') !== l.lower) p.push('lower must be the lower case of upper');
   for (const k of ['latin', 'sound', 'approx']) if (!text(l[k])) p.push(`${k} is required`);
-  if (l.russian !== undefined && !text(l.russian)) p.push('russian must be a text when given');
+  if (l.russian !== undefined) p.push('no Russian notes: Martin does not know Russian (docs/bulgarian-content-guide.md)');
   if (!isObject(l.example) || !['bg', 'latin', 'en'].every((k) => text(l.example[k]))) p.push('example must be { bg, latin, en }');
   return p;
 }

@@ -49,7 +49,8 @@ test('an alphabet practice round: letter → sound, one mistake, results saved',
   await expect(page.getByTestId('bg-letter')).toHaveCount(30);
   const sht = page.locator('[data-letter="sht"]');
   await sht.locator('summary').click();
-  await expect(sht).toContainText('Bulgarian Щ is simply "sht"');
+  await expect(sht).toContainText('"sh" followed by "t"');
+  await expect(sht).not.toContainText('Russian');
   await expect(sht.getByTestId('speak')).toBeHidden(); // no bg-BG voice in this test
 
   await page.getByTestId('practice-to-sound').click();
